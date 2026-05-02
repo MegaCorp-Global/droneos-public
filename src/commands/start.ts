@@ -38,10 +38,20 @@ export async function startCommand(): Promise<void> {
   }
 
   // Check config exists
-  if (!configExists()) {
+ // if (!configExists()) {
+  //  console.log("");
+ //   printError("No configuration found");
+  //  printInfo('Run "droneos config" to set up your session key and drone');
+ //   console.log("");
+ //   process.exit(1);
+  //}
+
+  // Check config exists (env vars or config file)
+  const hasEnvConfig = process.env.SESSION_KEY && process.env.DRONE_ID;
+  if (!hasEnvConfig && !configExists()) {
     console.log("");
     printError("No configuration found");
-    printInfo('Run "droneos config" to set up your session key and drone');
+    printInfo('Run "droneos config" to set up your session key and drone, or set SESSION_KEY and DRONE_ID environment variables');
     console.log("");
     process.exit(1);
   }
